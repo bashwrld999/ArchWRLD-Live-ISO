@@ -47,6 +47,12 @@ main() {
 EOF
 
     sudo cp "/usr/share/calamares/settings_${mode}.conf" /etc/calamares/settings.conf
+
+    # apply local Calamares overrides (survives the package reinstall)
+    if [ -d /usr/local/share/archwrld-calamares ]; then
+        sudo cp "/usr/local/share/archwrld-calamares/settings_${mode}.conf" /etc/calamares/settings.conf
+    fi
+
     exec pkexec-wrapper calamares -D6 >> $log
 }
 
